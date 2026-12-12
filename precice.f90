@@ -117,6 +117,18 @@ module precice
       integer(kind=c_int), value, intent(in) :: meshNameLength
     end subroutine precicef_requires_mesh_connectivity_for
 
+    subroutine precicef_reset_mesh(meshName, meshNameLength) &
+      & bind(c, name='precicef_reset_mesh_')
+
+      import :: c_int, c_char
+
+      character(kind=c_char), dimension(*), intent(in) :: meshName
+
+      integer(kind=c_int), value, intent(in) :: meshNameLength
+
+    end subroutine precicef_reset_mesh
+
+
     subroutine precicef_set_mesh_vertex(meshName, coordinates, id, meshNameLength) &
       &  bind(c, name='precicef_set_mesh_vertex_')
 
